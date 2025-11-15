@@ -1,0 +1,28 @@
+{
+  "handlers": [
+    {
+      "name": "Critical-IPS-Exploit-Detected",
+      "logType": "attack",
+      "filter": "severity=='critical'",
+      "threshold": 1,
+      "windowMinutes": 5,
+      "notification": "SOC-Webhook"
+    },
+    {
+      "name": "Botnet-C2-Callback-Blocked",
+      "logType": "traffic",
+      "filter": "crscore>=30",
+      "threshold": 3,
+      "windowMinutes": 10,
+      "notification": "SOC-Webhook"
+    },
+    {
+      "name": "FortiGate-Admin-BruteForce",
+      "logType": "event",
+      "filter": "action=='login' and status=='failed'",
+      "threshold": 5,
+      "windowMinutes": 5,
+      "notification": "SecOps-Email"
+    }
+  ]
+}
